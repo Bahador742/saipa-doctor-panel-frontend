@@ -1,24 +1,45 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Navbar from "../components/navbar";
-import { faSearch } from "@fortawesome/free-solid-svg-icons";
+import {
+  faChevronDown,
+  faChevronUp,
+  faHome,
+  faSearch,
+} from "@fortawesome/free-solid-svg-icons";
 import Context from "../context";
-import nurseImage from '../assests/nurse.png'
+import nurseImage from "../assests/nurse.png";
+import { motion } from "framer-motion";
+
 const DoctorPanel = () => {
   const [personID, setPersonID] = useState("");
   const [personInfo, setPersonInfo] = useState({});
   const [perscription, setPerscription] = useState("");
-  const {baseURL} = useContext(Context)
+  const { baseURL } = useContext(Context);
+  const [isOpen, setIsOpen] = useState(false);
+  const [drugs, setDrugs] = useState([]);
+  const [searched, setSearched] = useState("");
+  const [searchedDrugs, setSearchedDrugs] = useState([]);
+
+  useEffect(() => {
+    async function fetchDrugs() {
+      const res = await axios.post(`${baseURL}/doctor/getDrugs`);
+      setDrugs(res.data.data);
+    }
+    fetchDrugs();
+  }, []);
+
   const handleSearch = async (e) => {
     e.preventDefault();
+
     if (!personID.trim()) return;
 
     try {
       const res = await axios.post(`${baseURL}/doctor/getPerson`, {
         personID: Number(personID),
       });
-       
+
       if (res.data?.data) {
         setPersonInfo(res.data.data);
       } else {
@@ -47,8 +68,81 @@ const DoctorPanel = () => {
 
   return (
     <>
-      <Navbar icon={nurseImage} Show={true}  title="درمانگاه" />
+      <Navbar icon={nurseImage} Show={true} title="درمانگاه" />
       <div className="page">
+        <div id="dropdown">
+          <button
+            onClick={() => {
+              setIsOpen(!isOpen);
+              setSearched("")
+            }}
+            type="button"
+            id="dropdown-toggle"
+          >
+            {isOpen ? (
+              <FontAwesomeIcon icon={faChevronDown} />
+            ) : (
+              <FontAwesomeIcon icon={faChevronUp} />
+            )}{" "}
+            {isOpen && (
+              <input
+                type="text"
+                id="searchInDrugs"
+                value={searched}
+                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => {
+                  setSearched(e.target.value);
+                  setSearchedDrugs(
+                    drugs.filter((p) => p.name.includes(e.target.value))
+                  );
+                }}
+                name="searched"
+                placeholder="افزودن دارو به انبار"
+              />
+            )}
+            داروها
+          </button>
+
+          {isOpen && (
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", damping: 20, stiffness: 300 }}
+              id="dropdown-menu"
+            >
+              {searched
+                ? searchedDrugs.map((item) => (
+                    <div key={item.id} id="dick">
+                      <button
+                        type="button"
+                        id="item"
+                        name="item"
+                        onClick={() =>
+                          setPerscription(perscription + " ," + item.name)
+                        }
+                      >
+                        {item.name}
+                      </button>
+                    </div>
+                  ))
+                : drugs.map((item) => (
+                    <div key={item.id} id="dick">
+                      <button
+                        type="button"
+                        id="item"
+                        name="item"
+                        onClick={() =>
+                          setPerscription(perscription + " ," + item.name)
+                        }
+                      >
+                        {item.name}
+                      </button>
+                    </div>
+                  ))}
+            </motion.div>
+          )}
+        </div>
         <form id="DoctorForm">
           <div id="Search">
             <label
@@ -68,7 +162,11 @@ const DoctorPanel = () => {
                 onChange={(e) => setPersonID(e.target.value)}
               />
               <button
-                style={{ fontSize: "26px",color:'#777', padding: "5.5px 12px" }}
+                style={{
+                  fontSize: "26px",
+                  color: "#777",
+                  padding: "5.5px 12px",
+                }}
                 id="Button"
                 className="baseBtn"
                 onClick={handleSearch}

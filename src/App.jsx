@@ -9,7 +9,7 @@ import DoctorLogin from "./pages/doctorLogin";
 function App() {
   return (
     <>
-      <Context.Provider value={{ baseURL: "http://87.248.156.231:9222" }}>
+      <Context.Provider value={{ baseURL: "http://192.168.43.60:9222" }}>
         <BrowserRouter>
           <Routes>
             <Route path="/doctor" element={<DoctorPanel />} />

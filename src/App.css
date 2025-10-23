@@ -11,7 +11,7 @@ body {
   margin: 0px;
   color: #333;
 }
-.page{
+.page {
   height: 100vh;
   width: 100%;
   display: flex;
@@ -65,7 +65,6 @@ body {
   text-align: center;
 }
 
-
 #DoctorForm {
   width: 901px;
   height: 427px;
@@ -88,16 +87,7 @@ input {
   border-radius: 10px 0px 0px 10px;
   background-color: #f1e83d;
 }
-#Search {
-  position: absolute;
-  top: 35px;
-  display: flex;
-  justify-content: space-around;
-  right: 75px;
-  align-items: center;
-  gap: 20px;
-  font-size: 20px;
-}
+
 #SearchInput {
   padding: 10px;
   border-radius: 0px 10px 10px 0px;
@@ -117,6 +107,7 @@ input {
 #textAreaContainer {
   position: absolute;
   bottom: 0px;
+  z-index: 1;
   display: flex;
   align-items: center;
   padding: 10px;
@@ -185,8 +176,8 @@ input {
   right: 17px;
   border-radius: 10px;
 }
-#authForm{
-  padding: 20px ;
+#authForm {
+  padding: 20px;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -194,7 +185,7 @@ input {
   justify-content: center;
   background-color: #dad9d9;
 }
-.AuthButtons{
+.AuthButtons {
   background-color: #0b4fa0;
   width: 250px;
   text-decoration: none;
@@ -205,9 +196,9 @@ input {
   border-radius: 10px;
   box-shadow: 0px 0px 5px #555;
 }
-.baseInp{
+.baseInp {
   padding: 10px;
-  font-family: "Vazir" , sans-serif;
+  font-family: "Vazir", sans-serif;
   font-size: 20px;
   direction: rtl;
   border-radius: 10px;
@@ -223,20 +214,20 @@ input {
   border-radius: 10px;
   background-color: #dad9d9;
 }
-.loginBtns{
+.loginBtns {
   padding: 10px;
   font-size: 19px;
   width: 90%;
   border-radius: 10px;
   background-color: #0b4fa0;
 }
-.LoginInputsContainer{
+.LoginInputsContainer {
   display: flex;
   flex-direction: column;
   gap: 20px;
   align-items: center;
 }
-#deletePres{
+#deletePres {
   background-color: #0b4fa0;
   padding: 10px 20px;
   position: absolute;
@@ -244,7 +235,111 @@ input {
   right: 20px;
   border-radius: 10px;
 }
-.loginInp{
+.loginInp {
   width: 276px;
-  
+}
+#Search {
+  position: absolute;
+  top: 35px;
+  display: flex;
+  justify-content: space-around;
+  right: 30px;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+}
+#drug {
+  position: absolute;
+  bottom: 195px;
+  display: flex;
+  justify-content: space-around;
+  right: 55px;
+  align-items: center;
+  gap: 20px;
+  z-index: 2;
+  font-size: 20px;
+}
+#dropdown {
+  position: absolute;
+  right: 70px;
+  top: 200px;
+}
+
+#dropdown-toggle {
+  background-color: #0b4fa0;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 350px;
+  cursor: pointer;
+}
+#dropdown-menu {
+  width: 350px;
+  border-radius: 10px;
+  right: -2px;
+  top: 40px;
+  max-height: 550px;
+  overflow: auto;
+  position: absolute;
+  background-color: lightblue;
+  color: #ffff;
+  border-radius: 5px;
+  z-index: 10;
+}
+
+#item {
+  cursor: pointer;
+  text-align: right;
+  padding: 10px;
+  width: 100%;
+  background-color: lightblue;
+  color: #0f0f0f;
+  transition: opacity 0.1s ease;
+}
+
+#item:hover {
+  background-color: rgb(154, 207, 224);
+}
+#dick {
+  display: flex;
+  justify-content: space-between;
+  gap: 4;
+}
+#CheckBoxLabel {
+  overflow: auto;
+  width: 90px;
+}
+
+#addDrug {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  border-radius: 5px;
+  background-color: #dad9d9;
+  padding: 5px;
+  display: flex;
+  color: #dad9d9;
+  direction: rtl;
+}
+
+#addDrugBtn {
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #0b4fa0;
+}
+#addDrugInp {
+  padding-right: 10px;
+  border-radius: 0px 5px 5px 0px;
+}
+
+
+#searchInDrugs{
+  padding: 3px;
+  direction: rtl;
+  border-radius: 3px;
 }

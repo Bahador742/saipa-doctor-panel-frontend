@@ -5,12 +5,13 @@ import { useContext, useState } from "react";
 import axios from "axios";
 import Context from "../context";
 import { useFormik } from "formik";
-import drugstoreImage from '../assests/drugstore.png'
+import drugstoreImage from "../assests/drugstore.png";
 
 const DrugStore = () => {
   const { baseURL } = useContext(Context);
   const [personData, setPersonData] = useState(null);
   const [prescriptionData, setPrescriptionData] = useState(null);
+  const [drugName, setDrugName] = useState("");
 
   const formik = useFormik({
     initialValues: {
@@ -52,10 +53,34 @@ const DrugStore = () => {
     }
   };
 
+  const handleSend = async (e) => {
+    e.preventDefault()
+    await axios.post(`${baseURL}/dsmgr/addDrug`,{name: drugName});
+    setDrugName("")
+  };
+
   return (
     <>
       <Navbar title="داروخانه" Show={true} icon={drugstoreImage} />
       <div className="page">
+        <form onSubmit={()=>handleSend(e)} id="addDrug">
+          <input
+            type="text"
+            id="addDrugInp"
+            value={drugName}
+            onChange={(e) => setDrugName(e.target.value)}
+            name="drug-name"
+            placeholder="افزودن دارو به انبار"
+          />
+          <button
+            type="submit"
+            className="baseBtn"
+            id="addDrugBtn"
+            onClick={handleSend}
+          >
+            افزودن
+          </button>
+        </form>
         <form onSubmit={formik.handleSubmit} id="DoctorForm" action="">
           <div id="Search">
             <label
@@ -113,9 +138,9 @@ const DrugStore = () => {
               value={prescriptionData?.content || ""}
             ></textarea>
             <div id="date">
-              <p >
+              <p>
                 تاریخ : <br />
-                {prescriptionData?.createdAt.substring(0,19) || "-"}
+                {prescriptionData?.createdAt.substring(0, 19) || "-"}
               </p>
             </div>
           </div>
